@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Beni & kuat
+    </title>
+    <style>
+        :root {
+            --primary-color: #6d5d6e;
+            --accent-color: #f4eee0;
+            --text-color: #393053;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--accent-color);
+            color: var(--text-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 3rem;
+            border-radius: 50% 50% 0 0; /* Bentuk kubah unik */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            border: 2px solid var(--primary-color);
+            animation: fadeIn 2s ease-in;
+        }
+
+        h1 {
+            font-family: 'Georgia', serif;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .date-info {
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Styling Countdown */
+        #countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            gap: 10px;
+        }
+
+        .time-box {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            flex: 1;
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <p>The Wedding of</p>
+        <h1>Beni & Kuat</h1>
+        <div class="date-info">Sabtu, 12 Desember 2026</div>
+        
+        <p>Kami mengundang Anda untuk merayakan hari bahagia kami dalam:</p>
+
+        <div id="countdown">
+            <div class="time-box">
+                <span id="days">00</span>
+                <div class="label">Hari</div>
+            </div>
+            <div class="time-box">
+                <span id="hours">00</span>
+                <div class="label">Jam</div>
+            </div>
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <div class="label">Menit</div>
+            </div>
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <div class="label">Detik</div>
+            </div>
+        </div>
+
+        <p style="margin-top: 2rem; font-style: italic;">
+            "Cinta tidak terlihat dengan mata, tetapi dengan hati."
+        </p>
+    </div>
+
+    <script>
+        // Atur tanggal pernikahan di sini (Format: Bulan Hari, Tahun Jam:Menit:Detik)
+        const weddingDate = new Date("Dec 12, 2026 09:00:00").getTime();
+
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            // Kalkulasi waktu
+            const d = Math.floor(distance / (100000* 60 * 60 * 24));
+            const h = Math.floor((distance % (100
+            * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+            // Tampilkan hasil ke elemen
+            document.getElementById("days").innerHTML = d;
+            document.getElementById("hours").innerHTML = h;
+            document.getElementById("minutes").innerHTML = m;
+            document.getElementById("seconds").innerHTML = s;
+
+            // Jika hitung mundur selesai
+            if (distance < 0) {
+                clearInterval(x);
+                document.getElementById("countdown").innerHTML = "ACARA SEDANG BERLANGSUNG";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
